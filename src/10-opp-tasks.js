@@ -1,3 +1,4 @@
+/* eslint-disable brace-style */
 /**
  * You will complete the PaginationHelper class,
  * which is a utility class helpful for querying paging information related to an array.
@@ -32,24 +33,25 @@ class PaginationHelper {
   }
 
   pageCount() {
-    return Math.ceil(this.itemCount() / this.itemsPerPage);
+    return Math.ceil(this.collection.length / this.itemsPerPage);
   }
 
   pageItemCount(pageIndex) {
-    if (!Number.isInteger(pageIndex) || pageIndex < 0 || pageIndex >= this.pageCount()) {
-      return -1;
+    if (this.collection[pageIndex * this.itemsPerPage] !== undefined
+      && pageIndex * this.itemsPerPage < this.collection.length)
+    {
+      let i = 1;
+      while (this.collection[pageIndex * this.itemsPerPage + i] !== undefined
+        && (i < this.itemsPerPage)) i += 1;
+      return i;
     }
-
-    const remaining = this.itemCount() - pageIndex * this.itemsPerPage;
-    return Math.min(remaining, this.itemsPerPage);
+    return -1;
   }
 
   pageIndex(itemIndex) {
-    if (!Number.isInteger(itemIndex) || itemIndex < 0 || itemIndex >= this.itemCount()) {
-      return -1;
-    }
-
-    return Math.floor(itemIndex / this.itemsPerPage);
+    if (this.collection[itemIndex] !== undefined
+      && itemIndex < this.collection.length) return Math.floor(itemIndex / this.itemsPerPage);
+    return -1;
   }
 }
 
