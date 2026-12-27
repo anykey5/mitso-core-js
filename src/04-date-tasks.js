@@ -18,8 +18,8 @@
  *    'Tue, 26 Jan 2016 13:48:02 GMT' => Date()
  *    'Sun, 17 May 1998 03:00:00 GMT+01' => Date()
  */
-function parseDataFromRfc2822(/* value */) {
-  throw new Error('Not implemented');
+function parseDataFromRfc2822(value) {
+  return Date(value);
 }
 
 /**
@@ -33,8 +33,8 @@ function parseDataFromRfc2822(/* value */) {
  *    '2016-01-19T16:07:37+00:00'    => Date()
  *    '2016-01-19T08:07:37Z' => Date()
  */
-function parseDataFromIso8601(/* value */) {
-  throw new Error('Not implemented');
+function parseDataFromIso8601(value) {
+  return Date(value);
 }
 
 /**
@@ -51,8 +51,9 @@ function parseDataFromIso8601(/* value */) {
  *    Date(2012,1,1)    => true
  *    Date(2015,1,1)    => false
  */
-function isLeapYear(/* date */) {
-  throw new Error('Not implemented');
+function isLeapYear(date) {
+  if (Date(date).getFullYear % 100 === 0 && Date(date).getFullYear % 400 !== 0) return false;
+  return Date(date).getFullYear % 4 === 0; // forgot 400y rule implement implement
 }
 
 /**
@@ -70,8 +71,9 @@ function isLeapYear(/* date */) {
  *    Date(2000,1,1,10,0,0),  Date(2000,1,1,10,0,0,250)     => "00:00:00.250"
  *    Date(2000,1,1,10,0,0),  Date(2000,1,1,15,20,10,453)   => "05:20:10.453"
  */
-function timeSpanToString(/* startDate, endDate */) {
-  throw new Error('Not implemented');
+function timeSpanToString(startDate, endDate) {
+  const timespan = Date(endDate - startDate);
+  return `${timespan.getHours}:${timespan.getMinutes}:${timespan.getSeconds}:${timespan.getMilliseconds}`;
 }
 
 /**
@@ -90,8 +92,11 @@ function timeSpanToString(/* startDate, endDate */) {
  *    Date.UTC(2016,3,5,18, 0) => Math.PI
  *    Date.UTC(2016,3,5,21, 0) => Math.PI/2
  */
-function angleBetweenClockHands(/* date */) {
-  throw new Error('Not implemented');
+
+function angleBetweenClockHands(date) {
+  let angle = Math.abs(0.5 * (60 * date.getHours + 11 * date.getMinutes));
+  if (angle > 180) angle = 360 - angle;
+  return (angle * Math.PI) / 180;
 }
 
 /**
@@ -112,8 +117,46 @@ function angleBetweenClockHands(/* date */) {
  *    getDay(365, false) => "December, 31"
  *    getDay(366, true) => "December, 31"
  */
-function getDay(/* day, isLeap */) {
-  throw new Error('Not implemented');
+function getDay(day, isLeap) {
+  let month;
+  let mday;
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 31) {
+    month = 'December'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 31) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30) {
+    month = 'November'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31) {
+    month = 'October'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31 + 30) {
+    month = 'September'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31 + 30) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31) {
+    month = 'August'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31 + 31) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31) {
+    month = 'July'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30 + 31) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30) {
+    month = 'June'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30 + 31 + 30) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30 + 31) {
+    month = 'May'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30 + 31) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31 + 30) {
+    month = 'April'; mday = (31 + (28 + Boolean(isLeap)) + 31 + 30) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap)) + 31) {
+    month = 'March'; mday = (31 + (28 + Boolean(isLeap)) + 31) - day;
+  }
+  if (day <= 31 + (28 + Boolean(isLeap))) {
+    month = 'February'; mday = (31 + (28 + Boolean(isLeap))) - day;
+  }
+  if (day <= 31) {
+    month = 'January'; mday = (31) - day;
+  }
+  return `${month}, ${mday}`;
 }
 
 module.exports = {
