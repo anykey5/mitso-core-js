@@ -127,7 +127,7 @@ function chainPromises(array, action) {
   });
 
   return chain.then(() => result);
-} //
+} //..
 
 module.exports = {
   willYouMarryMe,
