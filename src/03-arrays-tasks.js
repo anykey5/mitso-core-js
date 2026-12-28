@@ -7,6 +7,16 @@
  *                                                                                            *
  ******************************************************************************************** */
 
+// filter
+// splice
+// slice(+L/-R)
+// flatMap    !! !!
+// map
+// forEach
+// from
+// findIndex
+// indexOf    !!!
+
 /**
  * Returns an index of the specified element in array or -1 if element is not found
  *
@@ -19,8 +29,11 @@
  *    ['Array', 'Number', 'string'], 'Date'    => -1
  *    [0, 1, 2, 3, 4, 5], 5    => 5
  */
-function findElement(/* arr, value */) {
-  throw new Error('Not implemented');
+function findElement(arr, value) {
+  // for (let i = 0; i < arr.length; i += 1) {
+  //   if (arr[i] === value) return arr[i];
+  // }
+  return arr.findIndex((elem) => elem === value);
 }
 
 /**
@@ -34,8 +47,10 @@ function findElement(/* arr, value */) {
  *    2 => [ 1, 3 ]
  *    5 => [ 1, 3, 5, 7, 9 ]
  */
-function generateOdds(/* len */) {
-  throw new Error('Not implemented');
+function generateOdds(len) {
+  const arr2 = Array(len / 2);
+  for (let i = 0; i < arr2.length; i += 1) if (i % 2) arr2.push(i);
+  return arr2;
 }
 
 /**
@@ -50,8 +65,9 @@ function generateOdds(/* len */) {
  *    [0, 1, 2, 3, 4, 5] => [0, 1, 2, 3, 4, 5,   0, 1, 2, 3, 4, 5]
  *    [] => []
  */
-function doubleArray(/* arr */) {
-  throw new Error('Not implemented');
+function doubleArray(arr) {
+  const arr2 = arr.concat(arr);
+  return arr2;
 }
 
 /**
@@ -65,8 +81,9 @@ function doubleArray(/* arr */) {
  *    [-1, 2, -5, -4, 0] => [ 2 ]
  *    [] => []
  */
-function getArrayOfPositives(/* arr */) {
-  throw new Error('Not implemented');
+function getArrayOfPositives(arr) {
+  const arr2 = arr.filter((elem) => elem > 0);
+  return arr2;
 }
 
 /**
@@ -80,8 +97,9 @@ function getArrayOfPositives(/* arr */) {
  *    [ 1, 2, 3, 4, 5 ] => []
  *    [ 'cat, 'dog', 'raccoon' ] => [ 'cat', 'dog', 'raccoon' ]
  */
-function getArrayOfStrings(/* arr */) {
-  throw new Error('Not implemented');
+function getArrayOfStrings(arr) {
+  const arr2 = arr.filter((elem) => typeof elem === 'string');
+  return arr2;
 }
 
 /**
@@ -97,8 +115,9 @@ function getArrayOfStrings(/* arr */) {
  *    [ 1, 2, 3, 4, 5, 'false' ]         => [ 1, 2, 3, 4, 5, 'false' ]
  *    [ false, 0, NaN, '', undefined ]   => [ ]
  */
-function removeFalsyValues(/* arr */) {
-  throw new Error('Not implemented');
+function removeFalsyValues(arr) {
+  const arr2 = arr.filter((elem) => Boolean(elem));
+  return arr2;
 }
 
 /**
@@ -112,8 +131,9 @@ function removeFalsyValues(/* arr */) {
  *    => [ 'PERMANENT-INTERNSHIP', 'GLUTINOUS-SHRIEK', 'MULTIPLICATIVE-ELEVATION' ],
  *    [ 'a', 'b', 'c', 'd', 'e', 'f', 'g' ]  => [ 'A', 'B', 'C', 'D', 'E', 'F', 'G' ]
  */
-function getUpperCaseStrings(/* arr */) {
-  throw new Error('Not implemented');
+function getUpperCaseStrings(arr) {
+  const arr2 = arr.from(arr, (elem) => String(elem).toUpperCase());
+  return arr2;
 }
 
 /**
@@ -126,8 +146,9 @@ function getUpperCaseStrings(/* arr */) {
  *    [ '', 'a', 'bc', 'def', 'ghij' ]  => [ 0, 1, 2, 3, 4 ]
  *    [ 'angular', 'react', 'ember' ] => [ 7, 5, 5 ]
  */
-function getStringsLength(/* arr */) {
-  throw new Error('Not implemented');
+function getStringsLength(arr) {
+  const arr2 = arr.from(arr, (elem) => String(elem).length);
+  return arr2;
 }
 
 /**
@@ -141,8 +162,9 @@ function getStringsLength(/* arr */) {
  *    [ 1, 3, 4, 5 ], 2, 1  => [ 1, 2, 3, 4, 5 ]
  *    [ 1, 'b', 'c'], 0, 'x'  => [ 'x', 1, 'b', 'c' ]
  */
-function insertItem(/* arr, item, index */) {
-  throw new Error('Not implemented');
+function insertItem(arr, item, index) {
+  const arr2 = arr.splice(index, 0, item);
+  return arr2;
 }
 
 /**
@@ -155,8 +177,9 @@ function insertItem(/* arr, item, index */) {
  *    [ 1, 3, 4, 5 ], 2 => [ 1, 3 ]
  *    [ 'a', 'b', 'c', 'd'], 3  => [ 'a', 'b', 'c' ]
  */
-function getHead(/* arr, n */) {
-  throw new Error('Not implemented');
+function getHead(arr, n) {
+  const arr2 = arr.slice(0, n);
+  return arr2;
 }
 
 /**
@@ -169,8 +192,9 @@ function getHead(/* arr, n */) {
  *    [ 1, 3, 4, 5 ], 2  => [ 4, 5 ]
  *    [ 'a', 'b', 'c', 'd'], 3  => [ 'b', 'c', 'd' ]
  */
-function getTail(/* arr, n */) {
-  throw new Error('Not implemented');
+function getTail(arr, n) {
+  const arr2 = arr.slice(-n);
+  return arr2;
 }
 
 /**
@@ -193,8 +217,13 @@ function getTail(/* arr, n */) {
  *    +'20,21,22,23,24\n'
  *    +'30,31,32,33,34'
  */
-function toCsvText(/* arr */) {
-  throw new Error('Not implemented');
+function toCsvText(arr) {
+  let str;
+  if (arr.length > 0) str.concat(`${arr[0].toString()}`);
+  for (let i = 1; i < arr.length; i += 1) {
+    String(str).concat(`\n${arr[i].toString()}`);
+  }
+  return str;
 }
 
 /**
@@ -208,8 +237,9 @@ function toCsvText(/* arr */) {
  *   [ 0, 1, 2, 3, 4, 5 ] => [ 0, 1, 4, 9, 16, 25 ]
  *   [ 10, 100, -1 ]      => [ 100, 10000, 1 ]
  */
-function toArrayOfSquares(/* arr */) {
-  throw new Error('Not implemented');
+function toArrayOfSquares(arr) {
+  const arr2 = arr.map((elem) => elem * elem);
+  return arr2;
 }
 
 /**
@@ -226,8 +256,12 @@ function toArrayOfSquares(/* arr */) {
  *   [ 0, 0, 0, 0, 0]         => [ 0, 0, 0, 0, 0]
  *   [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ] => [ 1, 3, 6, 10, 15, 21, 28, 36, 45, 55 ]
  */
-function getMovingSum(/* arr */) {
-  throw new Error('Not implemented');
+function getMovingSum(arr) {
+  let sum = 0;
+  const arr2 = arr.map((elem) => {
+    sum += elem; return sum;
+  });
+  return arr2;
 }
 
 /**
@@ -241,8 +275,9 @@ function getMovingSum(/* arr */) {
  * [ 'a', 'b', 'c' , null ]  => [ "b", null ]
  * [ "a" ] => []
  */
-function getSecondItems(/* arr */) {
-  throw new Error('Not implemented');
+function getSecondItems(arr) {
+  const arr2 = arr.filter((elem, index) => index % 2 === 1);
+  return arr2;
 }
 
 /**
@@ -259,8 +294,16 @@ function getSecondItems(/* arr */) {
  *  [ 'a', 'b', 'c', null ] => [ 'a', 'b','b', 'c','c','c',  null,null,null,null ]
  *  [ 1,2,3,4,5 ] => [ 1, 2,2, 3,3,3, 4,4,4,4, 5,5,5,5,5 ]
  */
-function propagateItemsByPositionIndex(/* arr */) {
-  throw new Error('Not implemented');
+function propagateItemsByPositionIndex(arr) {
+  // const arr2 = Array(arr);
+  // for (let i = 0, j = 0; i < arr2.length; i += j) {
+  // for (j; j < i; j += 1) {
+  // arr2.splice(i, 0, arr[i]);
+  // }
+  // }
+  // return arr2;
+  const arr2 = arr.flatMap((elem, index) => Array(index + 1).fill(elem));
+  return arr2;
 }
 
 /**
@@ -276,8 +319,17 @@ function propagateItemsByPositionIndex(/* arr */) {
  *   [ 1,2,3,4,5,6,7,8,9,10 ] => [ 10, 9, 8 ]
  *   [ 10, 10, 10, 10 ] => [ 10, 10, 10 ]
  */
-function get3TopItems(/* arr */) {
-  throw new Error('Not implemented');
+function get3TopItems(arr) {
+  let max = 0;
+  const arr2 = Array(3);
+  arr.forEach((elem) => {
+    if (elem > max) {
+      max = elem;
+      arr2.unshift(elem);
+    }
+  });
+  arr2.splice(3);
+  return arr2;
 }
 
 /**
@@ -293,8 +345,12 @@ function get3TopItems(/* arr */) {
  *   [ null, 1, 'elephant' ] => 1
  *   [ 1, '2' ] => 1
  */
-function getPositivesCount(/* arr */) {
-  throw new Error('Not implemented');
+function getPositivesCount(arr) {
+  let i = 0;
+  arr.forEach((elem) => {
+    if (elem > 0) i += 1;
+  });
+  return i;
 }
 
 /**
@@ -310,8 +366,21 @@ function getPositivesCount(/* arr */) {
  *   [ 'nine','eight','nine','eight'] => [ 'eight','eight','nine','nine']
  *   [ 'one','one','one','zero' ]     => [ 'zero','one','one','one' ]
  */
-function sortDigitNamesByNumericOrder(/* arr */) {
-  throw new Error('Not implemented');
+function sortDigitNamesByNumericOrder(arr) {
+  const digits = {
+    zero: 0,
+    one: 1,
+    two: 2,
+    three: 3,
+    four: 4,
+    five: 5,
+    six: 6,
+    seven: 7,
+    eight: 8,
+    nine: 9,
+  };
+  const arr2 = arr.sort((a, b) => digits[a] - digits[b]);
+  return arr2;
 }
 
 /**
@@ -326,8 +395,12 @@ function sortDigitNamesByNumericOrder(/* arr */) {
  *   [ -1, 1, -1, 1 ]      => 0
  *   [ 1, 10, 100, 1000 ]  => 1111
  */
-function getItemsSum(/* arr */) {
-  throw new Error('Not implemented');
+function getItemsSum(arr) {
+  let sum = 0;
+  arr.forEach((elem) => {
+    sum += elem;
+  });
+  return sum;
 }
 
 /**
@@ -342,8 +415,12 @@ function getItemsSum(/* arr */) {
  *  [ -1, 'false', null, 0 ] => 2
  *  [ null, undefined, NaN, false, 0, '' ]  => 6
  */
-function getFalsyValuesCount(/* arr */) {
-  throw new Error('Not implemented');
+function getFalsyValuesCount(arr) {
+  let sum = 0;
+  arr.forEach((elem) => {
+    sum += !elem;
+  });
+  return sum;
 }
 
 /**
@@ -360,8 +437,12 @@ function getFalsyValuesCount(/* arr */) {
  *    [ null, undefined, null ], null => 2
  *    [ true, 0, 1, 'true' ], true => 1
  */
-function findAllOccurrences(/* arr, item */) {
-  throw new Error('Not implemented');
+function findAllOccurrences(arr, item) {
+  let sum = 0;
+  arr.forEach((elem) => {
+    if (elem === item) sum += 1;
+  });
+  return sum;
 }
 
 /**
@@ -375,8 +456,9 @@ function findAllOccurrences(/* arr, item */) {
  *    [1, 2, 3, 4, 5]                   => '1,2,3,4,5'
  *    ['rock', 'paper', 'scissors']     => 'rock,paper,scissors'
  */
-function toStringList(/* arr */) {
-  throw new Error('Not implemented');
+function toStringList(arr) {
+  const str = arr.toString();
+  return str;
 }
 
 /**
@@ -405,8 +487,78 @@ function toStringList(/* arr */) {
  *      { country: 'Russia',  city: 'Saint Petersburg' }
  *    ]
  */
-function sortCitiesArray(/* arr */) {
-  throw new Error('Not implemented');
+function sortCitiesArray(arr) {
+  const alphabet = {
+    A: 0,
+    B: 1,
+    C: 2,
+    D: 3,
+    E: 4,
+    F: 5,
+    G: 6,
+    H: 7,
+    I: 8,
+    J: 9,
+    K: 10,
+    L: 11,
+    M: 12,
+    N: 13,
+    O: 14,
+    P: 15,
+    Q: 16,
+    R: 17,
+    S: 18,
+    T: 19,
+    U: 20,
+    V: 21,
+    W: 22,
+    X: 23,
+    Y: 24,
+    Z: 25,
+    a: 0,
+    b: 1,
+    c: 2,
+    d: 3,
+    e: 4,
+    f: 5,
+    g: 6,
+    h: 7,
+    i: 8,
+    j: 9,
+    k: 10,
+    l: 11,
+    m: 12,
+    n: 13,
+    o: 14,
+    p: 15,
+    q: 16,
+    r: 17,
+    s: 18,
+    t: 19,
+    u: 20,
+    v: 21,
+    w: 22,
+    x: 23,
+    y: 24,
+    z: 25,
+    ' ': -1,
+  };
+  const arr2 = arr.sort((a, b) => {
+    if (a.country === b.country) {
+      for (let i = 0; i < a.city.length && i < b.city.length; i += 1) {
+        if (alphabet[a.city[i]] !== alphabet[b.city[i]]) {
+          return alphabet[a.city[i]] - alphabet[b.city[i]];
+        }
+      }
+    }
+    for (let i = 0; i < a.country.length && i < b.country.length; i += 1) {
+      if (alphabet[a.country[i]] !== alphabet[b.country[i]]) {
+        return alphabet[a.country[i]] - alphabet[b.country[i]];
+      }
+    }
+    return 0;
+  });
+  return arr2;
 }
 
 /**
@@ -427,8 +579,14 @@ function sortCitiesArray(/* arr */) {
  *           [0,0,0,1,0],
  *           [0,0,0,0,1]]
  */
-function getIdentityMatrix(/* n */) {
-  throw new Error('Not implemented');
+function getIdentityMatrix(n) {
+  const arr2 = Array(n);
+  for (let i = 0; i < n; i += 1) {
+    arr2[i] = Array(n);
+    arr2[i].fill(0);
+    arr2[i][i] = i;
+  }
+  return arr2;
 }
 
 /**
@@ -444,8 +602,12 @@ function getIdentityMatrix(/* n */) {
  *     0, 100 => [ 0, 1, 2, ..., 100 ]
  *     3, 3   => [ 3 ]
  */
-function getIntervalArray(/* start, end */) {
-  throw new Error('Not implemented');
+function getIntervalArray(start, end) {
+  const arr2 = Array(Math.abs(end - start) + 1);
+  for (let i = 0; i + start <= end; i += 1) {
+    arr2[i] = i + start;
+  }
+  return arr2;
 }
 
 /**
@@ -459,8 +621,9 @@ function getIntervalArray(/* start, end */) {
  *   [ 'a', 'a', 'a', 'a' ]  => [ 'a' ]
  *   [ 1, 1, 2, 2, 3, 3, 4, 4] => [ 1, 2, 3, 4]
  */
-function distinct(/* arr */) {
-  throw new Error('Not implemented');
+function distinct(arr) {
+  const arr2 = arr.filter((elem, index) => index === arr.indexOf(elem));
+  return arr2;
 }
 
 /**
@@ -493,8 +656,15 @@ function distinct(/* arr */) {
  *    "Poland" => ["Lodz"]
  *   }
  */
-function group(/* array, keySelector, valueSelector */) {
-  throw new Error('Not implemented');
+function group(array, keySelector, valueSelector) {
+  const map2 = Map();
+  for (let i = 0; i < array.length; i += 1) {
+    if (!map2.has(keySelector(array[i]))) {
+      map2.set(keySelector(array[i]), []);
+    }
+    map2.get(keySelector(array[i])).push(valueSelector(array[i]));
+  }
+  return map2;
 }
 
 /**
@@ -510,8 +680,9 @@ function group(/* array, keySelector, valueSelector */) {
  *   [[1, 2], [3, 4], [5, 6]], (x) => x     =>   [ 1, 2, 3, 4, 5, 6 ]
  *   ['one','two','three'], x=>x.split('')  =>   ['o','n','e','t','w','o','t','h','r','e','e']
  */
-function selectMany(/* arr, childrenSelector */) {
-  throw new Error('Not implemented');
+function selectMany(arr, childrenSelector) {
+  const arr2 = arr.flatMap(childrenSelector);
+  return arr2;
 }
 
 /**
@@ -526,8 +697,9 @@ function selectMany(/* arr, childrenSelector */) {
  *   ['one','two','three'], [2]       => 'three'  (arr[2])
  *   [[[ 1, 2, 3]]], [ 0, 0, 1 ]      => 2        (arr[0][0][1])
  */
-function getElementByIndexes(/* arr, indexes */) {
-  throw new Error('Not implemented');
+function getElementByIndexes(arr, indexes) {
+  if (indexes.length === 1) return indexes[0];
+  return getElementByIndexes(arr[indexes[0]], indexes.splice(0, 1));
 }
 
 /**
@@ -548,8 +720,18 @@ function getElementByIndexes(/* arr, indexes */) {
  *   [ 1, 2, 3, 4, 5, 6, 7, 8 ]   =>  [ 5, 6, 7, 8, 1, 2, 3, 4 ]
  *
  */
-function swapHeadAndTail(/* arr */) {
-  throw new Error('Not implemented');
+function swapHeadAndTail(arr) {
+  if (arr.length % 2) {
+    const middleIndex = Math.floor(arr.length / 2);
+    const arr1 = arr.slice(0, middleIndex);
+    const arr2 = arr.slice(middleIndex + 1);
+    const arr3 = arr2.concat(arr[middleIndex], arr1);
+    return arr3;
+  }
+  const arr1 = arr.slice(0, (arr.length / 2));
+  const arr2 = arr.slice((arr.length / 2));
+  const arr3 = arr2.concat(arr1);
+  return arr3;
 }
 
 module.exports = {
